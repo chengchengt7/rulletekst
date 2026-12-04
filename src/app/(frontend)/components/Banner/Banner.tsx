@@ -22,7 +22,7 @@ export default function Banner({ block }: { block: BannerBlock }) {
       <Link className="explore" href={`/film-nights/${filmNight.slug}`}>
         {date && (
           <time dateTime={date}>
-            {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Oslo" }).format(new Date(date))}
+            {new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Oslo" }).format(new Date(date))}
           </time>
         )}
         <h3>View<br />event</h3>

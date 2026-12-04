@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { FilmNight, Media } from "@/payload-types";
+import Chevron from "../Chevron/Chevron";
 import "./FilmNightCard.css";
 
 export default function FilmNightCard({ filmNight }: { filmNight: FilmNight }) {
@@ -12,7 +13,7 @@ export default function FilmNightCard({ filmNight }: { filmNight: FilmNight }) {
         <h5>
           {filmNight["event-date"] ? (
             <time dateTime={filmNight["event-date"]}>
-              {new Intl.DateTimeFormat("en-GB", {
+              {new Intl.DateTimeFormat("en-US", {
                 weekday: "long",
                 day: "numeric",
                 month: "short",
@@ -27,6 +28,7 @@ export default function FilmNightCard({ filmNight }: { filmNight: FilmNight }) {
         <h3>{filmNight.title}</h3>
         <Link href={`/film-nights/${filmNight.slug}`} className="cta">
           View event
+          <Chevron />
         </Link>
       </div>
     </article>

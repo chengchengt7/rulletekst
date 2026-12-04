@@ -40,7 +40,7 @@ export default async function FilmNight({
   const rating = filmNight.ratingBlock;
   const eventDate = filmNight["event-date"];
   const dateLabel = eventDate
-    ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Oslo" }).format(new Date(eventDate))
+    ? new Intl.DateTimeFormat("en-US", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Oslo" }).format(new Date(eventDate))
     : null;
 
   return (

@@ -61,11 +61,17 @@
     mask-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 24px;
     mask-composite: intersect;
     transform-origin: bottom left;
-    transition: transform 300ms ease;
+    transition: transform 300ms ease, background-color 300ms ease;
 
     &:hover {
       background-color: var(--color-accent);
       transform: rotate(2deg);
+    }
+
+    & > time {
+      align-self: start;
+      padding-bottom: var(--space-s);
+      border-bottom: 1.5px solid var(--color-700);
     }
   }
 }

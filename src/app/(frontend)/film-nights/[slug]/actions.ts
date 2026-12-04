@@ -19,7 +19,7 @@ export async function reserveSeat(filmNight: number, _state: ReservationState, f
   const age = Number(ageInput);
   const fail = (error: string): ReservationState => ({ error, success: false, values: { name, email, age: ageInput } });
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !ageInput || !Number.isInteger(age) || age < 0 || !Number.isInteger(filmNight) || filmNight < 1) {
-    return fail("Please enter a name, valid email, and whole-number age.");
+    return fail("*Please enter a name, valid email, and whole-number age.*");
   }
 
   const payload = await getPayload({ config });
@@ -36,13 +36,13 @@ export async function reserveSeat(filmNight: number, _state: ReservationState, f
   const ages = new Map([["G", 0], ["PG", 0], ["PG-13", 13], ["R", 17], ["NC-17", 18]]);
   const minAge = ages.get(rating) ?? (/^\d+\+?$/.test(rating) ? parseInt(rating, 10) : null);
   if (minAge === null) return fail("Please contact the host to confirm the age requirement.");
-  if (age < minAge) return fail(`You must be at least ${minAge} to reserve a seat for this film.`);
+  if (age < minAge) return fail(`*You must be at least ${minAge} to reserve a seat for this film.*`);
 
   const existing = await payload.count({
     collection: "reservations",
     where: { and: [{ email: { equals: email } }, { filmNight: { equals: filmNight } }] },
   });
-  const duplicate = fail("This email is already registered for this film night.");
+  const duplicate = fail("*This email is already registered for this film night.*");
   if (existing.totalDocs) return duplicate;
 
   const cookieStore = await cookies();

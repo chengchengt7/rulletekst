@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import Chevron from "../Chevron/Chevron";
 import "./CardRow.css";
 
 type CardRowProps = {
@@ -15,6 +16,7 @@ export default function CardRow({ title, href, children }: CardRowProps) {
         <h3>{title}</h3>
         <Link className="card-row__link" href={href}>
           View all {title.toLowerCase()}
+          <Chevron />
         </Link>
       </div>
       <div>

@@ -12,7 +12,7 @@ export default function ReservationForm({ filmNight, title, date, reserved }: {
     return (
       <section className="form" role="status">
         <h5>Your seat is reserved</h5>
-        <p>{title}</p>
+        <h3>{title}</h3>
         <p>{date && `${date} · `}Film starts 18:30</p>
         <p>Find your reservation under Ticket in the header. Pay 50 kr at the door.</p>
       </section>
@@ -22,8 +22,7 @@ export default function ReservationForm({ filmNight, title, date, reserved }: {
   return (
     <form className="form" action={action}>
       <h5>Join the film night</h5>
-      <p>{date && `${date} · `}Film starts 18:30</p>
-      <p>50 kr per person · Pay at the door</p>
+      <p>{date && `${date}`}<br/>50 kr per person · Pay at the door</p>
       <label>
         <span>Name</span>
         <input name="name" autoComplete="name" defaultValue={state.values?.name} required />

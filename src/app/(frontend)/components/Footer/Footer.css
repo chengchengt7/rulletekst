@@ -8,12 +8,12 @@
     gap: var(--space-l);
     justify-content: space-between;
 
-    p,li {font-size: 0.875rem;}
+    p,li {font-size: 1rem;}
 
     .copyright {
       margin-block-start: var(--space-s);
       font-family: var(--font-ui);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
     }
 
     ul > * + * { 
