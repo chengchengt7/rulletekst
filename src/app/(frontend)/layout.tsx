@@ -30,7 +30,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 
   return (
     <html lang="en" className={`${newsreader.variable} ${instrumentSans.variable}`}>
-      <body>
+      <body id="top">
         <Header />
         <main>{children}</main>
         <Footer />
