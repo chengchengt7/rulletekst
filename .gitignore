@@ -42,8 +42,5 @@ postgres.env
 /database.sql
 /database.dump
 
-# Exam brief
-/Eksamen H-26.pdf
-
 # Local image generation metadata
 /public/images/dice/generation-prompts.json
