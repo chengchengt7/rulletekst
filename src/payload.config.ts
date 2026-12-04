@@ -92,7 +92,7 @@ export default buildConfig({
   },
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL || '',
+      connectionString: process.env.PRODUCTION_DATABASE_URL || process.env.DATABASE_URL || '',
     },
     prodMigrations: migrations
   }),

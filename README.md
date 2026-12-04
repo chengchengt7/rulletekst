@@ -1,43 +1,82 @@
-# Payload CMS + Docker starterprosjekt (versjon 1.1.0)
+# Rulletekst
 
-Dette repositoryet inneholder en tilpasset variant av Payload sin starter-template, der vi bruker Docker til å lage en PostgreSQL-database i en container. Dette gjør at det er raskt og enkelt å komme i gang med prosjektet. I tillegg kan Docker brukes til å lage produksjonsklare containere, slik at når du skal ut i produksjon med det du har laget, er det enkelt å komme i gang.
+A film-club website built for the Advanced Frontend Development exam, autumn 2026.
 
-Du må ha Docker Desktop, eventuelt Docker Engine om du kjører Linux, installert på din maskin for å bygge og kjøre dette prosjektet. Du må fylle ut alle miljøvariablene nevnt i `.env.example` for at dette skal fungere; for kjøring lokalt på din egen maskin kan du lage en fil kalt `.env`, mens for produksjonssetting bør du bruke hostingplattformens foretrukne måte å legge inn miljøvariabler. 
+## Technology and structure
 
+Next.js, React, TypeScript, Payload CMS, PostgreSQL, plain CSS, and Vercel Blob for uploaded media.
 
-## Instruksjoner
+```text
+src/app/(frontend)/  Pages, shared components, and reservation action
+src/app/(payload)/   Payload admin and API routes
+src/collections/     Articles, reviews, film nights, users, media, and reservations
+src/blocks/          Homepage block definitions
+src/globals/         Homepage configuration
+src/lib/             Shared server-side reservation utilities
+src/migrations/      Original starter migration and final schema migration
+```
 
-### Starte et prosjekt basert på denne starteren
+## Run locally
 
-**Du skal ikke bruke `git clone` for å laste ned denne starteren!** For å ta utgangspunkt i dette prosjektet når du lager et nytt Payload CMS-prosjekt, gjør følgende:
+Requires Node.js 24.22.1 or newer, npm, Docker, and a Vercel Blob token for uploads.
 
-+ Åpne terminalen din og lag deg en mappe der du ønsker at prosjektet skal ligge. F.eks: `mkdir mitt-payload-prosjekt`
-+ Naviger deg inn i mappen. F.eks: `cd mitt-payload-prosjekt`
-+ Kjør følgende kommando for å kopiere filene fra starteren inn i ditt eget prosjekt: `npx degit vegarcodes/payload-cms-docker-starter`
-+ Sjekk at filene nå ligger i mappen du laget. F.eks: `ls -la`
-+ Herfra kan du starte et git-repository med `git init` og sjekke det inn på GitHub på vanlig måte.
+```bash
+npm ci
+cp .env.example .env
+```
 
-### Jobbe med prosjektet lokalt
+Fill in `PAYLOAD_SECRET`, `BLOB_READ_WRITE_TOKEN`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB` in `.env`. Keep the local `DATABASE_URL` template from `.env.example`.
 
-Når du skal jobbe med prosjektet på din egen maskin, skal du bruke Docker til å starte databasecontaineren, og Node.js + npm til å starte Payload CMS-applikasjonen.
+```bash
+docker compose up -d
+```
 
-+ Før du begynner må du ha laget en `.env`-fil og installert avhengigheter med `npm install`.
-+ Naviger deg til prosjektmappa i terminalen din.
-+ Kjør kommandoen `docker compose up -d` for å starte databasecontaineren. Denne lages automatisk hvis den ikke finnes fra før. For å stoppe databasecontaineren, kjør `docker compose down`.
-+ Når databasecontaineren har startet, kan du kjøre `npm run dev` for å starte Payload CMS sin utviklingsserver. Når denne kjører, kan du starte å jobbe med koding og utvikling som du vanligvis gjør i et Next.js-prosjekt.
+For a populated exam copy, restore `database.sql` into the new, empty database before starting:
 
-### Lag et produksjonsbygg
+```bash
+docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1' < database.sql
+```
 
-For å lage et produksjonsbygg som kjører i en container, skal du bruke kommandoen `docker compose -f compose.production.yaml` slik at den bruker riktig Compose-fil. Når du skal bygge for deployment på en server, må du lese dokumentasjonen til hostingplattformen du bruker slik at du sikrer at den leser riktig Compose-fil: i produksjon skal du ikke bruke `compose.yaml`, men `compose.production.yaml`.
+```bash
+npm run dev
+```
 
-### Kjør migrasjoner
+Open [localhost:3000](http://localhost:3000) and [Payload admin](http://localhost:3000/admin). Use the demo account details supplied privately with the submission.
 
-Når du har gjort endringer i content collections, må du lage en migrasjonsfil slik at applikasjonen vet hvordan den skal gjøre endringer i databasen for å matche dette. Kjør kommandoen `npm run migrate:create` for å lage en migrasjonsfil. Migrasjoner blir kjørt automatisk i produksjon når containeren starter på nytt, hvis den ser at det er behov for dette.
+**Content:** the repository currently does not include `database.sql`. Docker stores existing content in a separate volume; copying the source files does not copy that content. Include the local `media/` folder in an offline project ZIP; externally hosted images require the Blob URLs to remain available.
 
-Les mer i [Payloads dokumentasjon om migrasjoner](https://payloadcms.com/docs/database/migrations), spesielt avsnittet om arbeidsflyten når man jobber mot en Postgres-database, for mer informasjon om hvordan det er lurt å lage og kjøre migrasjoner.
+## CMS editing
 
-## Forskjeller mellom versjon 1.0.0 og 1.1.0
+Edit the homepage under **Globals → Homepage**. Add, remove, and reorder blocks there. Manage stories, reviews, events, and related authors/directors/actors through their collections.
 
-Dersom du går inn i `package.json` kan du se hvilken versjon av starteren du kjører, forutsatt at du ikke har endret dette feltet selv.
+Admins and editors can create, edit, and delete content. Only admins can manage user accounts and view, edit, or delete reservations. Editors can update their own profile. Public bookings use a dedicated server action rather than direct reservation API access.
 
-Hvis du kjører en starter som har versjon 1.0.0, og du vil oppgradere til 1.1.0, se på filene `compose.yaml` og `.env.example` for å se hvilke endringer som er gjort. `compose.yaml` er betraktelig mindre i den nye versjonen, mens `.env.example` inneholder en miljøvariabel du bare skal kopiere uten å endre. Utover dette skal prosjektet fungere likt.
+## Verification
+
+```bash
+npx tsc --noEmit --incremental false
+```
+
+## Production
+
+Production uses Vercel, Neon PostgreSQL, and Vercel Blob. Set `PRODUCTION_DATABASE_URL`, `PAYLOAD_SECRET`, and `BLOB_READ_WRITE_TOKEN` for the Vercel Production environment. Payload prefers `PRODUCTION_DATABASE_URL`; `DATABASE_URL` remains the local-development fallback.
+
+The production database `rulletekst_prod_20261204` was initialized with the two migrations and populated from the local Docker database, excluding local `payload_migrations` records. Locally stored images were copied to Blob for production. The older Neon database remains intact. These migrations are a baseline for empty databases, not an upgrade for the older Neon database or the populated local database.
+
+After configuring the production database and importing content, `npm run build` creates the production build; `npm start` serves it locally. Vercel manages production serving.
+
+## Exam hand-in
+
+Before packaging, export the populated local database:
+
+```bash
+docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner --no-acl' > database.sql
+```
+
+Submit through **Wiseflow**:
+
+1. Project ZIP with this README and the populated database backup. Supply required environment values and demo logins privately; omit `node_modules`, `.next`, and `.git`. Test setup from a newly extracted copy.
+2. A short reflection: **3** things learned, **2** topics to learn more about, and **1** particular challenge and how it was approached.
+3. A video of **at most five minutes** demonstrating both the frontend and Payload admin, without a code walkthrough.
+
+Based on the [Payload CMS Docker starter](https://github.com/vegarcodes/payload-cms-docker-starter).

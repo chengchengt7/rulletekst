@@ -38,6 +38,10 @@ postgres.env
 # SQLite databases
 *.db
 
+# Local database exports (submit privately when needed)
+/database.sql
+/database.dump
+
 # Exam brief
 /Eksamen H-26.pdf
 
