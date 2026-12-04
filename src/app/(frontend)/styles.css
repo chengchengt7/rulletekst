@@ -166,9 +166,3 @@ textarea {
     margin-block-start: var(--space-l);
   }
 }
-
-.home-gallery-area {
-  position: relative;
-  isolation: isolate;
-  display: flow-root;
-}

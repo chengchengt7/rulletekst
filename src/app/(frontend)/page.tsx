@@ -31,7 +31,7 @@ export default async function HomePage() {
     ? (await payload.find({
         collection: "reviews",
         depth: 1,
-        pagination: false,
+        limit: 20,
         sort: "id",
         select: { heroPhoto: true },
       })).docs

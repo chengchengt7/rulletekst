@@ -28,7 +28,7 @@ export default async function ReviewPage({ params }: {
   const journalist = review.journalist as User;
   const avatar = journalist.avatar as Media;
   const actors = review.actors as Actor[];
-  const gallery = review.gallery as Media[];
+  const gallery = (review.gallery ?? []) as Media[];
 
   return (
     <div className="review-page">
