@@ -7,7 +7,7 @@ export const Reservations: CollectionConfig = {
   access: {
     create: () => false,
     read: isAdmin,
-    update: () => false,
+    update: isAdmin,
     delete: isAdmin,
   },
   indexes: [{ fields: ["email", "filmNight"], unique: true }],

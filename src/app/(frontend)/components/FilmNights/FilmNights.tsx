@@ -32,7 +32,7 @@ export default async function FilmNights({ block }: { block: FilmNightsBlock }) 
               bring a friend — welcome!
             </p>
 
-            <dl className="film-nights-facts">
+            <dl className="film-nights__facts">
               <div>
                 <dt>
                   <h5>Where</h5>

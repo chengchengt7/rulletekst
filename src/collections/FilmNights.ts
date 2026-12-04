@@ -1,9 +1,15 @@
 import { CollectionConfig, slugField } from "payload";
+import { canEditContent } from "./Users";
 
 export const FilmNights: CollectionConfig = {
   slug: "film-nights",
   admin: {
     useAsTitle: "title",
+  },
+  access: {
+    create: canEditContent,
+    update: canEditContent,
+    delete: canEditContent,
   },
   fields: [
     {

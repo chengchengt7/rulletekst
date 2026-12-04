@@ -42,7 +42,7 @@ main:has(> .film-night) {
     > * + * {margin-top: var(--space-m);}
   }
 
-  .film-info {
+  .film-night__film-info {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     border-block: 1px dashed var(--color-600);
@@ -67,7 +67,7 @@ main:has(> .film-night) {
 
   }
 
-  .film-nights-facts {
+  .film-night__facts {
     display: grid;
     gap: var(--space-s);
 

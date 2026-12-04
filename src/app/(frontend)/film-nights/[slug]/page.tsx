@@ -49,7 +49,7 @@ export default async function FilmNight({
       <h1>{filmNight.title}</h1>
       <div className="container">
         <div className="content">
-          <dl className="film-info">
+          <dl className="film-night__film-info">
             <div>
               <dt>
                 <h5>Director</h5>
@@ -70,7 +70,7 @@ export default async function FilmNight({
             </div>
           </dl>
           <RichText data={filmNight.description} />
-          <dl className="film-nights-facts">
+          <dl className="film-night__facts">
             {eventDate && (
               <div>
                 <dt><h5>When</h5></dt>

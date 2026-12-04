@@ -25,7 +25,7 @@ body:has(.review-page) > header {
     margin-block-start: 2rem;
   }
 
-  .film-info {
+  .review-page__film-info {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     border-block: 1px dashed var(--color-600);
@@ -102,7 +102,7 @@ body:has(.review-page) > header {
     .review-hero img {aspect-ratio: 3 / 2;}
   }
 
-  .film-info {
+  .review-page .review-page__film-info {
     grid-template-columns: minmax(0, 1fr);
 
     > div + div:not(.cast) {
@@ -113,5 +113,5 @@ body:has(.review-page) > header {
     }
   }
   
-  .review-page .film-info dd {font-size: 1rem;}
+  .review-page .review-page__film-info dd {font-size: 1rem;}
 }

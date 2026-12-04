@@ -36,7 +36,7 @@ header {
         transition: transform 300ms ease-out;
       }
 
-      &:is(:hover, :focus-visible) {
+      &:is(:hover, :focus-visible, [aria-current]) {
         color: var(--color-accent);
 
         &::after {transform: scaleX(1);}

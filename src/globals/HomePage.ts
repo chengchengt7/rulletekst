@@ -1,4 +1,5 @@
 import type { GlobalConfig } from "payload";
+import { canEditContent } from "../collections/Users";
 import { ReviewBlock } from "../blocks/ReviewBlock";
 import { BannerBlock } from "../blocks/BannerBlock";
 import { FilmNightsBlock } from "../blocks/FilmNightsBlock";
@@ -7,6 +8,7 @@ import { SloganBlock } from "../blocks/SloganBlock";
 
 export const HomePage: GlobalConfig = {
   slug: "homepage",
+  access: { update: canEditContent },
   fields: [
     {
       name: "layout",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HeaderTickets from "./HeaderTickets";
 import HeaderNav from "./HeaderNav";
+import NavLink from "./NavLink";
 import "./Header.css";
 
 export default function Header() {
@@ -14,9 +15,9 @@ export default function Header() {
       </Link>
       <HeaderNav>
         <ul>
-          <li><Link href="/articles">Articles</Link></li>
-          <li><Link href="/film-reviews">Reviews</Link></li>
-          <li><a href="/#film-nights">Film Nights</a></li>
+          <li><NavLink href="/articles">Articles</NavLink></li>
+          <li><NavLink href="/film-reviews">Reviews</NavLink></li>
+          <li><NavLink href="/#film-nights" activePath="/film-nights">Film Nights</NavLink></li>
           <li><HeaderTickets /></li>
         </ul>
       </HeaderNav>

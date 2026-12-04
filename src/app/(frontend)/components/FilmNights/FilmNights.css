@@ -38,7 +38,7 @@
     }
   }
 
-  .film-nights-facts {
+  .film-nights__facts {
     display: grid;
     gap: var(--space-s);
     padding-block: var(--space-m);

@@ -39,7 +39,7 @@ export default async function ReviewPage({ params }: {
       <div className="container">
         <h1 className="review-title">{review.title}</h1>
         <section className="film-facts">
-          <dl className="film-info">
+          <dl className="review-page__film-info">
             <div>
               <dt>
                 <h5>Director</h5>
