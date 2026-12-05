@@ -25,8 +25,7 @@ export const metadata = {
   },
 };
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props;
+export default function RootLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <html lang="en" className={`${newsreader.variable} ${instrumentSans.variable}`}>

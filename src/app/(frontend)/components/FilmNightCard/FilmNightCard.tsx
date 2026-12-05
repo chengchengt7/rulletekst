@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/formatDate";
 import Link from "next/link";
 import type { FilmNight, Media } from "@/payload-types";
 import Chevron from "../Chevron/Chevron";
@@ -13,13 +14,7 @@ export default function FilmNightCard({ filmNight }: { filmNight: FilmNight }) {
         <h5>
           {filmNight["event-date"] ? (
             <time dateTime={filmNight["event-date"]}>
-              {new Intl.DateTimeFormat("en-US", {
-                weekday: "long",
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-                timeZone: "Europe/Oslo",
-              }).format(new Date(filmNight["event-date"]))}
+              {formatDate(filmNight["event-date"], { weekday: "long" })}
             </time>
           ) : (
             "Film night"

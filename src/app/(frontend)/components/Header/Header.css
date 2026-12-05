@@ -9,11 +9,11 @@ header {
   img {width: 90px;}
 
   > a {flex-shrink: 0;}
-  
+
   ul {
     display: flex;
     align-items: center;
-     
+
     > li > a {
       position: relative;
       display: inline-block;
@@ -42,13 +42,6 @@ header {
         &::after {transform: scaleX(1);}
       }
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  header ul > li > a,
-  header ul > li > a::after {
-    transition: none;
   }
 }
 
@@ -127,13 +120,6 @@ header {
 
   &[open] > summary > svg {
     transform: rotate(180deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header-tickets > summary,
-  .header-tickets > summary > svg {
-    transition: none;
   }
 }
 

@@ -4,7 +4,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import ArticleCard from "../components/ArticleCard/ArticleCard";
 import Pagination from "../components/Pagination/Pagination";
-import { getPage } from "../components/Pagination/getPage";
+import { getPage } from "../components/Pagination/Pagination";
 import "./page.css";
 
 export const metadata = { title: "Articles | Rulletekst" };

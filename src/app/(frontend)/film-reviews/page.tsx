@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import config from "@payload-config";
 import ReviewCard from "../components/ReviewCard/ReviewCard";
 import Pagination from "../components/Pagination/Pagination";
-import { getPage } from "../components/Pagination/getPage";
+import { getPage } from "../components/Pagination/Pagination";
 import ReviewSort from "./ReviewSort";
 import "./page.css";
 

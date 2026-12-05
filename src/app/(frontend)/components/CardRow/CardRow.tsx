@@ -19,9 +19,7 @@ export default function CardRow({ title, href, children }: CardRowProps) {
           <Chevron />
         </Link>
       </div>
-      <div>
-        {children}
-      </div>
+      <div className="card-row__cards">{children}</div>
     </section>
   )
 }

@@ -81,8 +81,3 @@
 @media (width < 30rem) {
   .footer-main {grid-template-columns: minmax(0, 1fr);}
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .footer a,
-  .footer-top > svg {transition: none;}
-}

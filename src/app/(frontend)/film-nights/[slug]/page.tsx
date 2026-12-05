@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/formatDate";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getPayload } from "payload";
 import { notFound } from "next/navigation";
@@ -40,7 +41,7 @@ export default async function FilmNight({
   const rating = filmNight.ratingBlock;
   const eventDate = filmNight["event-date"];
   const dateLabel = eventDate
-    ? new Intl.DateTimeFormat("en-US", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Oslo" }).format(new Date(eventDate))
+    ? formatDate(eventDate, { weekday: "long" })
     : null;
 
   return (

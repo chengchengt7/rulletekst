@@ -13,18 +13,6 @@ export default async function HomePage() {
   const home = await payload.findGlobal({
     slug: "homepage",
     depth: 2,
-    populate: {
-      reviews: {
-        title: true,
-        slug: true,
-        heroPhoto: true,
-        "review-title": true,
-        "reivew-rating": true,
-        "sub-title": true,
-        journalist: true,
-      },
-      users: { name: true },
-    },
   });
 
   const reviews = home.layout.some((block) => block.blockType === "slogan")
@@ -38,8 +26,7 @@ export default async function HomePage() {
     : [];
   const photos = reviews
     .map((review) => review.heroPhoto)
-    .filter((photo): photo is Media => typeof photo === "object" && photo !== null && Boolean(photo.url))
-    .filter((photo, index, all) => all.findIndex((item) => item.id === photo.id) === index);
+    .filter((photo): photo is Media => typeof photo === "object" && photo !== null && Boolean(photo.url));
 
   return (
     <div className="home-page">

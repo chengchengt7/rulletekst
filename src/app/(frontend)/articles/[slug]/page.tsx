@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/formatDate";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPayload } from "payload";
@@ -40,7 +41,7 @@ export default async function ArticlePage({ params }: {
         <p className="article-deck">{article["sub-title"]}</p>
         <div className="article-meta">
           <span>By {author?.name || "Rulletekst"}</span>
-          {article.publishedAt && <time dateTime={article.publishedAt}>{new Intl.DateTimeFormat("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Oslo" }).format(new Date(article.publishedAt))}</time>}
+          {article.publishedAt && <time dateTime={article.publishedAt}>{formatDate(article.publishedAt, { month: "long" })}</time>}
         </div>
       </div>
 

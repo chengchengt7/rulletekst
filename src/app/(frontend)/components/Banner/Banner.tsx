@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/formatDate";
 import "./Banner.css";
 import Link from "next/link";
 import { convertLexicalToPlaintext } from "@payloadcms/richtext-lexical/plaintext";
@@ -22,7 +23,7 @@ export default function Banner({ block }: { block: BannerBlock }) {
       <Link className="explore" href={`/film-nights/${filmNight.slug}`}>
         {date && (
           <time dateTime={date}>
-            {new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Oslo" }).format(new Date(date))}
+            {formatDate(date)}
           </time>
         )}
         <h3>View<br />event</h3>
