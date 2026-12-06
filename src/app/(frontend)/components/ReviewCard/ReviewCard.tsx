@@ -2,11 +2,9 @@ import Link from "next/link";
 import type { Media, Review, User } from "@/payload-types";
 import "./ReviewCard.css";
 
-type ReviewCardProps = {
+export default function ReviewCard({ review }: {
   review: Pick<Review, "title" | "slug" | "heroPhoto" | "review-title" | "reivew-rating" | "sub-title" | "journalist">;
-};
-
-export default function ReviewCard({ review }: ReviewCardProps) {
+}) {
   const photo = review.heroPhoto as Media;
   const rating = review["reivew-rating"];
   const journalist = review.journalist as User;

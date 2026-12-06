@@ -12,14 +12,13 @@ export default async function ArticlePage({ params }: {
 }) {
   const { slug } = await params;
   const payload = await getPayload({ config });
-  const { docs } = await payload.find({
+  const { docs: [article] } = await payload.find({
     collection: "articles",
     where: { slug: { equals: slug } },
     depth: 2,
     limit: 1,
     populate: { users: { name: true } },
   });
-  const article = docs[0];
   if (!article) notFound();
 
   const hero = article.heroPhoto as Media;
@@ -41,13 +40,23 @@ export default async function ArticlePage({ params }: {
         <p className="article-deck">{article["sub-title"]}</p>
         <div className="article-meta">
           <span>By {author?.name || "Rulletekst"}</span>
-          {article.publishedAt && <time dateTime={article.publishedAt}>{formatDate(article.publishedAt, { month: "long" })}</time>}
+          {article.publishedAt && (
+            <time dateTime={article.publishedAt}>
+              {formatDate(article.publishedAt, { month: "long" })}
+            </time>
+          )}
         </div>
       </div>
 
       {hero?.url && (
         <figure className="article-hero">
-          <img src={hero.url} alt={hero.alt} width={hero.width ?? undefined} height={hero.height ?? undefined} fetchPriority="high" />
+          <img
+            src={hero.url}
+            alt={hero.alt}
+            width={hero.width ?? undefined}
+            height={hero.height ?? undefined}
+            fetchPriority="high"
+          />
           <figcaption>{hero.alt}</figcaption>
         </figure>
       )}
@@ -61,8 +70,14 @@ export default async function ArticlePage({ params }: {
             {related.map((item) => {
               const photo = item.heroPhoto as Media;
               return (
-                <Link className="article-card" href={`/articles/${item.slug}`} key={item.id}>
-                  {photo?.url && <img src={photo.url} alt={photo.alt} loading="lazy" />}
+                <Link
+                  key={item.id}
+                  className="article-card"
+                  href={`/articles/${item.slug}`}
+                >
+                  {photo?.url && (
+                    <img src={photo.url} alt={photo.alt} loading="lazy" />
+                  )}
                   <div>
                     <p className="article-category">{item.category || "Cinema & Culture"}</p>
                     <h3>{item.title}</h3>
@@ -72,7 +87,11 @@ export default async function ArticlePage({ params }: {
               );
             })}
           </div>
-        ) : <Link className="article-back" href="/articles">Explore all articles</Link>}
+        ) : (
+          <Link className="article-back" href="/articles">
+            Explore all articles
+          </Link>
+        )}
       </section>
     </article>
   );

@@ -7,7 +7,6 @@ import { getPage } from "../components/Pagination/Pagination";
 import ReviewSort from "./ReviewSort";
 import "./page.css";
 
-export const dynamic = "force-dynamic";
 export const metadata = { title: "Film Reviews | Rulletekst" };
 
 const sortOptions = {

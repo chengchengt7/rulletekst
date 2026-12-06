@@ -6,7 +6,7 @@ import "./FilmNights.css";
 
 export default async function FilmNights({ block }: { block: FilmNightsBlock }) {
   const payload = await getPayload({ config });
-  const { docs: hosts } = await payload.find({
+  const { docs: [host] } = await payload.find({
     collection: "users",
     where: { name: { equals: "Chengcheng Teng" } },
     select: { name: true, avatar: true },
@@ -14,9 +14,8 @@ export default async function FilmNights({ block }: { block: FilmNightsBlock }) 
     limit: 1,
   });
   const filmNights = block.filmNights as FilmNight[];
-  const avatar = hosts[0]?.avatar;
-  const hostAvatar = avatar && typeof avatar === "object" ? avatar : null;
-  const name = hosts[0]?.name;
+  const avatar = host?.avatar;
+  const hostAvatar = typeof avatar === "object" ? avatar : null;
 
   return (
     <section id="film-nights" className="film-nights">
@@ -61,7 +60,7 @@ export default async function FilmNights({ block }: { block: FilmNightsBlock }) 
                 <img src={hostAvatar.url} alt="Chengcheng Teng" />
               )}
               <div>
-                <h5>Hosted by {name}</h5>
+                <h5>Hosted by {host?.name}</h5>
               </div>
             </div>
           </div>

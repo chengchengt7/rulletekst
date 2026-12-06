@@ -132,13 +132,13 @@
   text-underline-offset: 0.2em;
 }
 
-.article-body ul {
-  list-style: disc;
+.article-body ul,
+.article-body ol {
   padding-inline-start: 1.5rem;
 }
 
-.article-body ol {
-  padding-inline-start: 1.5rem;
+.article-body ul {
+  list-style: disc;
 }
 
 .article-related {
@@ -185,7 +185,15 @@
 }
 
 @media (max-width: 640px) {
-  .article-meta > * { padding-inline: 0.6rem; }
-  .article-hero img { aspect-ratio: 3 / 2; }
-  .article-related-grid { grid-template-columns: 1fr; }
+  .article-meta > * {
+    padding-inline: 0.6rem;
+  }
+
+  .article-hero img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .article-related-grid {
+    grid-template-columns: 1fr;
+  }
 }

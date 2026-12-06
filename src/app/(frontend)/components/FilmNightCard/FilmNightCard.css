@@ -1,37 +1,35 @@
 .film-night-card {
- display: grid;
- grid-template-columns: 1fr 1.5fr;
- filter:
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  filter:
     drop-shadow(1px 0 0 var(--color-700))
     drop-shadow(-1px 0 0 var(--color-700))
     drop-shadow(0 1px 0 var(--color-700))
     drop-shadow(0 -1px 0 var(--color-700));
 
-  img {
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+  img,
+  .card-content {
     mask-image:
-      radial-gradient(circle at bottom left, transparent 8px, #000 9px),
       radial-gradient(circle at top left, transparent 8px, #000 9px),
+      radial-gradient(circle at bottom left, transparent 8px, #000 9px),
       radial-gradient(circle at top right, transparent 8px, #000 9px),
       radial-gradient(circle at bottom right, transparent 8px, #000 9px);
     mask-composite: intersect;
+  }
+
+  img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 
   .card-content {
     background-color: var(--color-700);
     display: grid;
     padding: var(--space-s) var(--space-m);
-    mask-image:
-      radial-gradient(circle at top left, transparent 8px, #000 9px),
-      radial-gradient(circle at bottom left, transparent 8px, #000 9px),
-      radial-gradient(circle at top right, transparent 8px, #000 9px),
-      radial-gradient(circle at bottom right, transparent 8px, #000 9px);
-    mask-composite: intersect;
 
-    h5{color: var(--color-accent);}
+    h5 {color: var(--color-accent);}
 
-    h3{font-family: var(--font-main);}
+    h3 {font-family: var(--font-main);}
 
     .cta {
       display: inline-flex;
@@ -59,17 +57,8 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .film-night-card .card-content .cta,
-  .film-night-card .card-content .cta > svg {
-    transition: none;
+@media (width < 35rem) {
+  .film-night-card {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
-
-@media (width < 35rem) {
-    .film-night-card {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-
